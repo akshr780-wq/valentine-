@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<style>
+  body {
+    background: linear-gradient(135deg, #ffb6c1, #ffd1dc);
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+
+  .card {
+    background: white;
+    width: 90%;
+    max-width: 600px;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    text-align: center;
+    animation: fadeIn 2s ease;
+  }
+
+  h1 {
+    color: #ff4d6d;
+    margin-bottom: 20px;
+  }
+
+  #story {
+    font-size: 18px;
+    color: #333;
+    white-space: pre-line;
+    min-height: 220px;
+  }
+
+  button {
+    margin-top: 25px;
+    padding: 12px 30px;
+    font-size: 18px;
+    background: #ff4d6d;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    display: none;
+  }
+
+  button:hover {
+    background: #ff1f4a;
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Our Story 💌</h1>
+  <div id="story"></div>
+  <button id="btn" onclick="finalMessage()">Will you be my Valentine? 💖</button>
+</div>
+
+<script>
+const lines = [
+  "We met online, without any expectations.",
+  "Just a simple conversation… that slowly became special.",
+  "",
+  "At first, we were just friends.",
+  "But somehow, you became the person I waited to hear from.",
+  "",
+  "In December 2024, I finally said what my heart already knew.",
+  "And you stayed.",
+  "",
+  "We’re not perfect.",
+  "But every time things felt hard, we chose to understand.",
+  "",
+  "And now I know this for sure—",
+  "I’m really thankful to have you.",
+  "",
+  "So I have one question for you 💗"
+];
+
+let i = 0;
+const storyDiv = document.getElementById("story");
+const btn = document.getElementById("btn");
+
+function showStory() {
+  if (i < lines.length) {
+    storyDiv.innerHTML += lines[i] + "\n";
+    i++;
+    setTimeout(showStory, 900);
+  } else {
+    btn.style.display = "inline-block";
+  }
+}
+
+function finalMessage() {
+  alert("Thank you for choosing me ❤️");
+}
+
+showStory();
+</script>
+
+</body>
+</html>
